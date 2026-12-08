@@ -1,29 +1,253 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>My DevOps Project</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GenAI Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07080f;--ink:#f1f3ff;--mute:#9aa0c3;--line:#ffffff1c;--glass:#ffffff0d;
+--display:"Syne","Trebuchet MS",system-ui,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);display:flex;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid #7cf7d4;outline-offset:2px}
+
+/* living background */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:46vw;height:46vw;left:-8vw;top:-12vw;background:#6a3dff}
+.bg i:nth-child(2){width:40vw;height:40vw;right:-10vw;top:10vh;background:#00d0b0;animation-duration:22s}
+.bg i:nth-child(3){width:34vw;height:34vw;left:30vw;bottom:-16vw;background:#ff4f9a;animation-duration:26s}
+.bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
+@keyframes drift{to{transform:translate(6vw,5vh) scale(1.15)}}
+
+/* sidebar */
+aside{position:relative;z-index:2;width:262px;flex:none;display:flex;flex-direction:column;height:100%;background:#0a0c18cc;backdrop-filter:blur(18px);border-right:1px solid var(--line)}
+.brand{padding:22px 20px 12px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
+.brand b{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 200deg,#7cf7d4,#7a5cff,#ff4f9a,#7cf7d4);display:inline-block}
+.nav{padding:6px 12px;display:flex;flex-direction:column;gap:3px}
+.nav button,.list button{background:none;border:0;text-align:left;padding:9px 12px;border-radius:10px;display:flex;align-items:center;gap:10px;width:100%;font-size:14px;color:#d7dbf5}
+.nav button:hover,.list button:hover{background:#ffffff12}
+.nav button.on,.list button.on{background:linear-gradient(90deg,#7a5cff,#00c2a8);color:#fff}
+.search{margin:8px 16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--glass);color:inherit;font:inherit;font-size:14px;width:calc(100% - 32px)}
+.search::placeholder{color:#9aa0c3}
+.list{flex:1;overflow:auto;padding:2px 12px 16px}
+.list h4{margin:14px 12px 4px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:var(--mute)}
+.ic{width:24px;text-align:center;flex:none}
+
+/* main */
+main{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
+.bar{display:none;align-items:center;gap:8px;padding:10px 16px;background:#0a0c18cc;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+body.inapp .bar{display:flex}
+.bar .t{font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar button{border:1px solid var(--line);background:var(--glass);padding:7px 13px;border-radius:999px;font-size:13px}
+.bar button:hover{background:#ffffff1f}
+.menu{display:none}
+.view{flex:1;min-height:0;overflow:auto}
+
+/* hero */
+.page{padding:clamp(28px,6vw,72px) clamp(20px,5vw,64px) 64px;max-width:1240px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-size:13px;color:#cfd4f5}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:#7cf7d4;box-shadow:0 0 12px #7cf7d4;animation:pulse 2s infinite}
+@keyframes pulse{50%{opacity:.35}}
+h1.hero{font-family:var(--display);font-weight:800;font-size:clamp(60px,12.5vw,170px);line-height:.92;letter-spacing:-.045em;margin:22px 0 18px;
+background:linear-gradient(100deg,#fff 0%,#9cf9e0 28%,#a58bff 55%,#ff7ab8 80%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s linear infinite}
+@keyframes sheen{to{background-position:-220% 0}}
+.tag{font-size:clamp(16px,2vw,21px);color:var(--mute);max-width:560px;line-height:1.5;margin:0 0 30px}
+.tag em{font-style:normal;color:#fff}
+.cta{display:inline-flex;align-items:center;gap:10px;border:0;padding:13px 22px;border-radius:999px;background:#fff;color:#0a0c18;font-weight:700;font-size:15px}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px #7a5cff66}
+.sect{display:flex;align-items:baseline;gap:14px;margin:64px 0 18px}
+.sect h2{font-family:var(--display);font-size:clamp(22px,3vw,32px);margin:0;letter-spacing:-.02em}
+.sect span{color:var(--mute);font-size:14px}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{--h:160;--mx:50%;--my:50%;position:relative;overflow:hidden;text-align:left;border-radius:22px;padding:24px 22px 22px;min-height:178px;display:flex;flex-direction:column;justify-content:space-between;
+border:1px solid hsl(var(--h) 90% 70% / .28);
+background:radial-gradient(260px circle at var(--mx) var(--my),hsl(var(--h) 95% 65% / .30),transparent 60%),linear-gradient(160deg,hsl(var(--h) 80% 55% / .16),hsl(var(--h) 80% 40% / .04));
+transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover{transform:translateY(-6px);border-color:hsl(var(--h) 95% 72% / .8);box-shadow:0 18px 50px hsl(var(--h) 90% 55% / .28)}
+.card .em{font-size:44px;line-height:1;filter:drop-shadow(0 6px 14px hsl(var(--h) 90% 50% / .5))}
+.card .nm{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.15;letter-spacing:-.01em;margin-top:22px}
+.card .go{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;font-size:16px;transition:.25s}
+.card:hover .go{background:#fff;color:#0a0c18;transform:rotate(45deg)}
+.grid.mini{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.mini .card{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:16px 18px;border-radius:16px}
+.mini .card .em{font-size:28px}
+.mini .card .nm{margin:0;font-size:15px}
+.mini .card .go{display:none}
+
+/* viewer */
+.frame{flex:1;min-height:0;position:relative;display:none}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+.hint{display:none;padding:9px 16px;font-size:13px;background:#1a1f3a;border-bottom:1px solid var(--line)}
+.hint a{color:#7cf7d4;font-weight:700}
+
+@media (max-width:760px){
+ aside{position:fixed;left:0;top:0;z-index:30;transform:translateX(-100%);transition:transform .25s}
+ aside.open{transform:none}
+ .bar{display:flex}
+ .menu{display:inline-block}
+ body.inapp .bar{display:flex}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
-
 <body>
+<div class="bg"><i></i><i></i><i></i></div>
 
-    <h1>Welcome to My DevOps Project!</h1>
+<aside id="side">
+  <div class="brand"><b></b><span id="brandName"></span></div>
+  <div class="nav">
+    <button id="navHome"><span class="ic">🏠</span>Home</button>
+    <button id="navAll"><span class="ic">🗂️</span>All apps</button>
+  </div>
+  <input class="search" id="q" type="search" placeholder="Search apps" aria-label="Search apps">
+  <div class="list" id="list"></div>
+</aside>
 
-    <h2>Automated Deployment Using AWS EC2</h2>
+<main>
+  <div class="bar">
+    <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+    <span class="t" id="title"></span>
+    <button id="reload">Reload</button>
+    <button id="newtab">Open in new tab</button>
+  </div>
+  <div class="hint" id="hint">Nothing showing? This app may not allow embedding. <a id="hintLink" target="_blank" rel="noopener">Open it in a new tab</a>.</div>
+  <div class="view" id="view"></div>
+  <div class="frame" id="frame"><iframe id="fr" title="App" allow="clipboard-read; clipboard-write; microphone; camera; fullscreen"></iframe></div>
+</main>
 
-    <p>This website is deployed automatically
-    using GitHub, Linux and Bash Shell Scripting.</p>
+<script>
+/* =====================================================================
+   EDIT HERE ONLY. Nobody using the site can rename anything.
+   - name:     the name shown on the site
+   - icon:     any emoji
+   - favorite: true  -> shows on the Home page (frequently used)
+               false -> only appears under "All apps"
+   ===================================================================== */
+const SITE_NAME = "GenAI Labs";
+const BASE_URL  = "https://genailabs.live";
 
-    <h3>Technologies Used:</h3>
+const APPS = [
+  { port: 3001, name: "Lab V1", icon: "🧪", favorite: false },
+  { port: 3002, name: "Lab V2", icon: "🧪", favorite: false },
+  { port: 3003, name: "Lab V3", icon: "🧪", favorite: false },
+  { port: 3004, name: "Lab V4", icon: "🧪", favorite: false },
+  { port: 3005, name: "Lab V5", icon: "🧪", favorite: false },
+  { port: 3006, name: "Lab V6", icon: "🧪", favorite: false },
+  { port: 3007, name: "Lab V7", icon: "🧪", favorite: false },
+  { port: 3008, name: "Lab V8", icon: "🧪", favorite: false },
+  { port: 3009, name: "Lab V9", icon: "🧪", favorite: false },
+  { port: 3010, name: "Model Playground", icon: "🎛️", favorite: false },
+  { port: 3011, name: "Advanced RAG Lab", icon: "🔎", favorite: false },
+  { port: 3012, name: "Multimodal AI Lab", icon: "👁️", favorite: false },
+  { port: 3013, name: "Data Analysis", icon: "📊", favorite: false },
+  { port: 3014, name: "Image Generation Lab", icon: "🎨", favorite: false },
+  { port: 3015, name: "Document Generation Lab", icon: "📄", favorite: false },
+  { port: 3016, name: "Speech & Transcription Lab", icon: "🎙️", favorite: false },
+  { port: 3017, name: "AI Coding Assistant", icon: "💻", favorite: false },
+  { port: 3018, name: "AI Security Lab", icon: "🛡️", favorite: false },
+  { port: 3019, name: "AI Usage & Cost Dashboard", icon: "💰", favorite: false },
+  { port: 3020, name: "Kubernetes Deployment Lab", icon: "☸️", favorite: false },
+  { port: 3021, name: "Robotics + GenAI Lab", icon: "🤖", favorite: false },
+  { port: 3022, name: "Certificate Generator", icon: "🎓", favorite: true },
+  { port: 3023, name: "Cash & Expense Book", icon: "🧾", favorite: true },
+  { port: 3050, name: "Insta Poster", icon: "📸", favorite: false },
+  { port: 3051, name: "App 3051", icon: "⚙️", favorite: false },
+  { port: 3052, name: "Cloud Institution Page", icon: "☁️", favorite: true },
+  { port: 3053, name: "WhatsApp Bulk Sender", icon: "💬", favorite: true },
+  { port: 3054, name: "MOU Generator", icon: "📝", favorite: true },
+  { port: 3055, name: "GenAI Labs (Instagram Publishing Dashboard)", icon: "📣", favorite: true }
+];
+/* ===================== end of editable section ===================== */
 
-    <ul>
-        <li>AWS EC2</li>
-        <li>Amazon Linux</li>
-        <li>GitHub</li>
-        <li>Apache Web Server</li>
-        <li>Bash Scripting</li>
-    </ul>
+const $ = id => document.getElementById(id);
+const url = a => `${BASE_URL}:${a.port}/`;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const hue = a => ((APPS.indexOf(a) * 47) + 150) % 360;
+let current = null, timer = null;
 
-    <p>My first DevOps automation project is successful!</p>
+$("brandName").textContent = SITE_NAME;
+document.title = SITE_NAME;
 
+const card = a => `<button class="card" style="--h:${hue(a)}" data-port="${a.port}"><span class="go">↗</span><span class="em">${a.icon || "🔗"}</span><span class="nm">${esc(a.name)}</span></button>`;
+
+function showPage(kind){
+  current = null; clearTimeout(timer);
+  document.body.classList.remove("inapp");
+  $("frame").style.display = "none"; $("hint").style.display = "none";
+  $("fr").src = "about:blank";
+  $("view").style.display = "block";
+  $("title").textContent = kind === "home" ? SITE_NAME : "All apps";
+  $("reload").style.display = $("newtab").style.display = "none";
+  const favs = APPS.filter(a => a.favorite);
+  $("view").innerHTML = kind === "home"
+    ? `<div class="page">
+         <h1 class="hero" style="margin-top:0;margin-bottom:30px">GenAI<br>Labs</h1>
+         <button class="cta" id="goAll">Browse all apps <span>→</span></button>
+         <div class="sect"><h2>Most used</h2><span>Your go-to tools</span></div>
+         <div class="grid">${favs.map(card).join("")}</div>
+       </div>`
+    : `<div class="page" style="padding-top:clamp(28px,5vw,56px)">
+         <h1 class="hero" style="font-size:clamp(44px,8vw,96px)">All apps</h1>
+         <p class="tag">${APPS.length} tools, one click away.</p>
+         <div class="grid mini">${APPS.map(card).join("")}</div>
+       </div>`;
+  mark(kind);
+  $("side").classList.remove("open");
+}
+
+function openApp(port){
+  const a = APPS.find(x => x.port == port); if(!a) return;
+  window.open(url(a), "_blank", "noopener");
+}
+
+function mark(key){
+  document.querySelectorAll("#navHome,#navAll,.list button").forEach(b => b.classList.remove("on"));
+  if(key === "home") $("navHome").classList.add("on");
+  else if(key === "all") $("navAll").classList.add("on");
+  else { const b = document.querySelector(`.list button[data-port="${key}"]`); if(b) b.classList.add("on"); }
+}
+
+function renderList(filter = ""){
+  const f = filter.trim().toLowerCase();
+  const match = a => !f || a.name.toLowerCase().includes(f);
+  const favs = APPS.filter(a => a.favorite && match(a));
+  const rest = APPS.filter(a => !a.favorite && match(a));
+  const row = a => `<button data-port="${a.port}"><span class="ic">${a.icon || "🔗"}</span>${esc(a.name)}</button>`;
+  $("list").innerHTML =
+    (favs.length ? `<h4>Most used</h4>${favs.map(row).join("")}` : "") +
+    (rest.length ? `<h4>More apps</h4>${rest.map(row).join("")}` : "") +
+    (!favs.length && !rest.length ? `<h4>No apps match</h4>` : "");
+  if(current) mark(current.port);
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("[data-port]"); if(t){ openApp(t.dataset.port); return; }
+  if(e.target.closest("#goAll")) showPage("all");
+});
+document.addEventListener("pointermove", e => {
+  const c = e.target.closest(".card"); if(!c) return;
+  const r = c.getBoundingClientRect();
+  c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+  c.style.setProperty("--my", (e.clientY - r.top) + "px");
+});
+$("navHome").onclick = () => showPage("home");
+$("navAll").onclick  = () => showPage("all");
+$("q").oninput = e => renderList(e.target.value);
+$("menuBtn").onclick = () => $("side").classList.toggle("open");
+$("reload").onclick = () => { if(current) $("fr").src = url(current); };
+$("newtab").onclick = () => { if(current) window.open(url(current), "_blank", "noopener"); };
+$("fr").addEventListener("load", () => { if(current) clearTimeout(timer); });
+
+renderList();
+showPage("home");
+</script>
 </body>
 </html>
