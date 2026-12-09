@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,245 +7,349 @@
 <title>GenAI Labs</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#07080f;--ink:#f1f3ff;--mute:#9aa0c3;--line:#ffffff1c;--glass:#ffffff0d;
---display:"Syne","Trebuchet MS",system-ui,sans-serif;--body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+:root{
+  --side:#3a485c;--side-2:#44536a;--side-ink:#e8edf5;--side-mute:#aab6c8;
+  --bg:#eef0f4;--card:#ffffff;--ink:#1b2433;--mute:#667085;--line:#e1e5ec;--chip:#f1f3f7;--btn:#eceff4;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);display:flex;overflow:hidden}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);display:flex;overflow:hidden;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid #7cf7d4;outline-offset:2px}
+svg{display:block;flex:none}
+:focus-visible{outline:2px solid #4f7cff;outline-offset:2px}
 
-/* living background */
-.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 18s ease-in-out infinite alternate}
-.bg i:nth-child(1){width:46vw;height:46vw;left:-8vw;top:-12vw;background:#6a3dff}
-.bg i:nth-child(2){width:40vw;height:40vw;right:-10vw;top:10vh;background:#00d0b0;animation-duration:22s}
-.bg i:nth-child(3){width:34vw;height:34vw;left:30vw;bottom:-16vw;background:#ff4f9a;animation-duration:26s}
-.bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(#ffffff14 1px,transparent 1px);background-size:26px 26px;mask-image:radial-gradient(ellipse at 50% 30%,#000 20%,transparent 75%)}
-@keyframes drift{to{transform:translate(6vw,5vh) scale(1.15)}}
+/* SIDEBAR */
+aside{width:278px;flex:none;height:100%;background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;z-index:30}
+.brand{padding:30px 24px 22px;font-weight:800;font-size:28px;line-height:1.05;letter-spacing:-.02em}
+.nav{padding:0 14px;display:flex;flex-direction:column;gap:6px}
+.nav button{background:none;border:0;display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:12px 14px;border-radius:10px;font-size:15px;font-weight:500;color:var(--side-ink)}
+.nav button:hover{background:#ffffff14}
+.nav button.on{background:#e9ecf1;color:#1b2433}
+.search{position:relative;margin:22px 16px 10px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--side-mute);pointer-events:none}
+.search input{width:100%;padding:12px 14px 12px 42px;border-radius:10px;border:1px solid #ffffff2e;background:#ffffff14;color:#fff;font:inherit;font-size:14.5px}
+.search input::placeholder{color:var(--side-mute)}
+.list{flex:1;overflow:auto;padding:6px 14px 20px}
+.list h4{margin:16px 12px 8px;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:var(--side-mute)}
+.list button{background:none;border:0;display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:9px 12px;border-radius:10px;font-size:14.5px;color:var(--side-ink);line-height:1.3}
+.list button:hover{background:#ffffff14}
+.list button.on{background:#ffffff26}
+.list .ic{width:24px;height:24px;display:grid;place-items:center;flex:none;color:var(--side-ink)}
+.list .ic svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.list::-webkit-scrollbar{width:8px}
+.list::-webkit-scrollbar-thumb{background:#ffffff26;border-radius:8px}
 
-/* sidebar */
-aside{position:relative;z-index:2;width:262px;flex:none;display:flex;flex-direction:column;height:100%;background:#0a0c18cc;backdrop-filter:blur(18px);border-right:1px solid var(--line)}
-.brand{padding:22px 20px 12px;font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.3px;display:flex;align-items:center;gap:10px}
-.brand b{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 200deg,#7cf7d4,#7a5cff,#ff4f9a,#7cf7d4);display:inline-block}
-.nav{padding:6px 12px;display:flex;flex-direction:column;gap:3px}
-.nav button,.list button{background:none;border:0;text-align:left;padding:9px 12px;border-radius:10px;display:flex;align-items:center;gap:10px;width:100%;font-size:14px;color:#d7dbf5}
-.nav button:hover,.list button:hover{background:#ffffff12}
-.nav button.on,.list button.on{background:linear-gradient(90deg,#7a5cff,#00c2a8);color:#fff}
-.search{margin:8px 16px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--glass);color:inherit;font:inherit;font-size:14px;width:calc(100% - 32px)}
-.search::placeholder{color:#9aa0c3}
-.list{flex:1;overflow:auto;padding:2px 12px 16px}
-.list h4{margin:14px 12px 4px;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;color:var(--mute)}
-.ic{width:24px;text-align:center;flex:none}
-
-/* main */
-main{position:relative;z-index:1;flex:1;min-width:0;display:flex;flex-direction:column;height:100%}
-.bar{display:none;align-items:center;gap:8px;padding:10px 16px;background:#0a0c18cc;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+/* MAIN */
+main{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;position:relative}
+.bar{display:none;align-items:center;gap:8px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--line)}
 body.inapp .bar{display:flex}
 .bar .t{font-weight:700;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar button{border:1px solid var(--line);background:var(--glass);padding:7px 13px;border-radius:999px;font-size:13px}
-.bar button:hover{background:#ffffff1f}
-.menu{display:none}
+.bar button{border:1px solid var(--line);background:#fff;padding:7px 14px;border-radius:8px;font-size:13px;font-weight:500}
+.bar button:hover{background:var(--btn)}
+.menu{display:none!important}
 .view{flex:1;min-height:0;overflow:auto}
+.page{padding:clamp(28px,4.5vw,56px) clamp(20px,3.4vw,44px) 56px;max-width:1500px}
+h1.welcome{margin:0;font-size:clamp(30px,3.6vw,44px);line-height:1.1;font-weight:800;letter-spacing:-.025em}
+.sub{margin:10px 0 0;font-size:clamp(16px,1.7vw,21px);color:var(--mute);line-height:1.45}
+.sect{display:flex;align-items:center;justify-content:space-between;margin:44px 0 18px}
+.sect h2{margin:0;font-size:clamp(20px,2.2vw,28px);font-weight:700;letter-spacing:-.015em}
+.viewall{background:none;border:0;display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:#4b566a;padding:6px 4px}
+.viewall:hover{color:var(--ink)}
 
-/* hero */
-.page{padding:clamp(28px,6vw,72px) clamp(20px,5vw,64px) 64px;max-width:1240px}
-.chip{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-size:13px;color:#cfd4f5}
-.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:#7cf7d4;box-shadow:0 0 12px #7cf7d4;animation:pulse 2s infinite}
-@keyframes pulse{50%{opacity:.35}}
-h1.hero{font-family:var(--display);font-weight:800;font-size:clamp(60px,12.5vw,170px);line-height:.92;letter-spacing:-.045em;margin:22px 0 18px;
-background:linear-gradient(100deg,#fff 0%,#9cf9e0 28%,#a58bff 55%,#ff7ab8 80%,#fff 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 9s linear infinite}
-@keyframes sheen{to{background-position:-220% 0}}
-.tag{font-size:clamp(16px,2vw,21px);color:var(--mute);max-width:560px;line-height:1.5;margin:0 0 30px}
-.tag em{font-style:normal;color:#fff}
-.cta{display:inline-flex;align-items:center;gap:10px;border:0;padding:13px 22px;border-radius:999px;background:#fff;color:#0a0c18;font-weight:700;font-size:15px}
-.cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px #7a5cff66}
-.sect{display:flex;align-items:baseline;gap:14px;margin:64px 0 18px}
-.sect h2{font-family:var(--display);font-size:clamp(22px,3vw,32px);margin:0;letter-spacing:-.02em}
-.sect span{color:var(--mute);font-size:14px}
+/* CARDS */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:20px}
+.card{display:flex;align-items:flex-start;gap:20px;text-align:left;width:100%;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 1px 2px #1b24330a;transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #1b243314;border-color:#cdd3de}
+.card .em{width:62px;height:62px;flex:none;display:grid;place-items:center;border-radius:14px;background:var(--chip);color:#475467}
+.card .em svg{width:30px;height:30px;display:block;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.card .tx{flex:1;min-width:0;display:flex;flex-direction:column;align-self:stretch}
+.card .nm{font-size:19px;font-weight:700;line-height:1.2;letter-spacing:-.01em}
+.card .ds{margin:7px 0 16px;font-size:15px;line-height:1.45;color:var(--mute)}
+.card .open{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;background:var(--btn);padding:11px 18px;border-radius:10px;font-size:15px;font-weight:600}
+.card:hover .open{background:#1b2433;color:#fff}
+.card .open svg{transition:transform .2s}
+.card:hover .open svg{transform:translateX(3px)}
+.count{color:var(--mute);font-size:15px;font-weight:500}
 
-/* cards */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
-.card{--h:160;--mx:50%;--my:50%;position:relative;overflow:hidden;text-align:left;border-radius:22px;padding:24px 22px 22px;min-height:178px;display:flex;flex-direction:column;justify-content:space-between;
-border:1px solid hsl(var(--h) 90% 70% / .28);
-background:radial-gradient(260px circle at var(--mx) var(--my),hsl(var(--h) 95% 65% / .30),transparent 60%),linear-gradient(160deg,hsl(var(--h) 80% 55% / .16),hsl(var(--h) 80% 40% / .04));
-transition:transform .25s,box-shadow .25s,border-color .25s}
-.card:hover{transform:translateY(-6px);border-color:hsl(var(--h) 95% 72% / .8);box-shadow:0 18px 50px hsl(var(--h) 90% 55% / .28)}
-.card .em{font-size:44px;line-height:1;filter:drop-shadow(0 6px 14px hsl(var(--h) 90% 50% / .5))}
-.card .nm{font-family:var(--display);font-weight:700;font-size:20px;line-height:1.15;letter-spacing:-.01em;margin-top:22px}
-.card .go{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#ffffff14;font-size:16px;transition:.25s}
-.card:hover .go{background:#fff;color:#0a0c18;transform:rotate(45deg)}
-.grid.mini{grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
-.mini .card{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;padding:16px 18px;border-radius:16px}
-.mini .card .em{font-size:28px}
-.mini .card .nm{margin:0;font-size:15px}
-.mini .card .go{display:none}
-
-/* viewer */
+/* VIEWER */
 .frame{flex:1;min-height:0;position:relative;display:none}
 .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
-.hint{display:none;padding:9px 16px;font-size:13px;background:#1a1f3a;border-bottom:1px solid var(--line)}
-.hint a{color:#7cf7d4;font-weight:700}
+.hint{display:none;padding:10px 16px;font-size:13px;background:#fff7e0;border-bottom:1px solid #f0e0a8;color:#5a4a10}
+.hint a{color:#1b4fd8;font-weight:700}
+.scrim{display:none}
 
-@media (max-width:760px){
- aside{position:fixed;left:0;top:0;z-index:30;transform:translateX(-100%);transition:transform .25s}
- aside.open{transform:none}
- .bar{display:flex}
- .menu{display:inline-block}
- body.inapp .bar{display:flex}
+@media (max-width:860px){
+  aside{position:fixed;left:0;top:0;transform:translateX(-100%);transition:transform .25s;box-shadow:0 0 40px #0006}
+  aside.open{transform:none}
+  .scrim.show{display:block;position:fixed;inset:0;background:#0008;z-index:20}
+  .bar{display:flex}
+  .menu{display:inline-block!important}
+  .grid{grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
-<body>
-<div class="bg"><i></i><i></i><i></i></div>
 
+<body>
 <aside id="side">
-  <div class="brand"><b></b><span id="brandName"></span></div>
+  <div class="brand" id="brandName"></div>
+
   <div class="nav">
-    <button id="navHome"><span class="ic">🏠</span>Home</button>
-    <button id="navAll"><span class="ic">🗂️</span>All apps</button>
+    <button id="navHome">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 10.5 12 3l9 7.5"/>
+        <path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/>
+      </svg>
+      Home
+    </button>
+
+    <button id="navAll">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">
+        <rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/>
+        <rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/>
+        <rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/>
+        <rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/>
+      </svg>
+      All Apps
+    </button>
   </div>
-  <input class="search" id="q" type="search" placeholder="Search apps" aria-label="Search apps">
+
+  <div class="search">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+      <circle cx="11" cy="11" r="7"/>
+      <path d="m20 20-3.5-3.5"/>
+    </svg>
+    <input id="q" type="search" placeholder="Search apps..." aria-label="Search apps" autocomplete="off">
+  </div>
+
   <div class="list" id="list"></div>
 </aside>
 
+<div class="scrim" id="scrim"></div>
+
 <main>
   <div class="bar">
-    <button class="menu" id="menuBtn" aria-label="Open menu">☰</button>
+    <button class="menu" id="menuBtn" aria-label="Open menu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <path d="M4 6h16M4 12h16M4 18h16"/>
+      </svg>
+    </button>
     <span class="t" id="title"></span>
     <button id="reload">Reload</button>
     <button id="newtab">Open in new tab</button>
   </div>
-  <div class="hint" id="hint">Nothing showing? This app may not allow embedding. <a id="hintLink" target="_blank" rel="noopener">Open it in a new tab</a>.</div>
+
+  <div class="hint" id="hint">
+    Nothing showing? This app may not allow embedding.
+    <a id="hintLink" target="_blank" rel="noopener">Open it in a new tab</a>.
+  </div>
+
   <div class="view" id="view"></div>
-  <div class="frame" id="frame"><iframe id="fr" title="App" allow="clipboard-read; clipboard-write; microphone; camera; fullscreen"></iframe></div>
+  <div class="frame" id="frame">
+    <iframe id="fr" title="App" allow="clipboard-read; clipboard-write; microphone; camera; fullscreen"></iframe>
+  </div>
 </main>
 
 <script>
-/* =====================================================================
-   EDIT HERE ONLY. Nobody using the site can rename anything.
-   - name:     the name shown on the site
-   - icon:     any emoji
-   - favorite: true  -> shows on the Home page (frequently used)
-               false -> only appears under "All apps"
-   ===================================================================== */
+/* EDIT APPLICATION DETAILS HERE */
 const SITE_NAME = "GenAI Labs";
 const BASE_URL  = "https://genailabs.live";
 
 const APPS = [
-  { port: 3001, name: "Lab V1", icon: "🧪", favorite: false },
-  { port: 3002, name: "Lab V2", icon: "🧪", favorite: false },
-  { port: 3003, name: "Lab V3", icon: "🧪", favorite: false },
-  { port: 3004, name: "Lab V4", icon: "🧪", favorite: false },
-  { port: 3005, name: "Lab V5", icon: "🧪", favorite: false },
-  { port: 3006, name: "Lab V6", icon: "🧪", favorite: false },
-  { port: 3007, name: "Lab V7", icon: "🧪", favorite: false },
-  { port: 3008, name: "Lab V8", icon: "🧪", favorite: false },
-  { port: 3009, name: "Lab V9", icon: "🧪", favorite: false },
-  { port: 3010, name: "Model Playground", icon: "🎛️", favorite: false },
-  { port: 3011, name: "Advanced RAG Lab", icon: "🔎", favorite: false },
-  { port: 3012, name: "Multimodal AI Lab", icon: "👁️", favorite: false },
-  { port: 3013, name: "Data Analysis", icon: "📊", favorite: false },
-  { port: 3014, name: "Image Generation Lab", icon: "🎨", favorite: false },
-  { port: 3015, name: "Document Generation Lab", icon: "📄", favorite: false },
-  { port: 3016, name: "Speech & Transcription Lab", icon: "🎙️", favorite: false },
-  { port: 3017, name: "AI Coding Assistant", icon: "💻", favorite: false },
-  { port: 3018, name: "AI Security Lab", icon: "🛡️", favorite: false },
-  { port: 3019, name: "AI Usage & Cost Dashboard", icon: "💰", favorite: false },
-  { port: 3020, name: "Kubernetes Deployment Lab", icon: "☸️", favorite: false },
-  { port: 3021, name: "Robotics + GenAI Lab", icon: "🤖", favorite: false },
-  { port: 3022, name: "Certificate Generator", icon: "🎓", favorite: true },
-  { port: 3023, name: "Cash & Expense Book", icon: "🧾", favorite: true },
-  { port: 3050, name: "Insta Poster", icon: "📸", favorite: false },
-  { port: 3051, name: "App 3051", icon: "⚙️", favorite: false },
-  { port: 3052, name: "Cloud Institution Page", icon: "☁️", favorite: true },
-  { port: 3053, name: "WhatsApp Bulk Sender", icon: "💬", favorite: true },
-  { port: 3054, name: "MOU Generator", icon: "📝", favorite: true },
-  { port: 3055, name: "GenAI Labs (Instagram Publishing Dashboard)", icon: "📣", favorite: true }
+  { port:3001, name:"Text Response Lab", icon:"💬", desc:"Send prompts and get text responses from the model.", favorite:false },
+  { port:3002, name:"Streaming Response Lab", icon:"⚡", desc:"Watch responses stream in live as they are generated.", favorite:false },
+  { port:3003, name:"Web Search Lab", icon:"🌐", desc:"Get answers backed by live web search results.", favorite:false },
+  { port:3004, name:"File and Document Search Lab", icon:"📚", desc:"Search and ask questions across your files and documents.", favorite:false },
+  { port:3005, name:"Image Recognition Lab", icon:"🖼️", desc:"Upload images and let AI describe and analyze them.", favorite:false },
+  { port:3006, name:"Gen AI Lab", icon:"✨", desc:"Explore core generative AI features in one place.", favorite:false },
+  { port:3007, name:"Persistent Memory Lab", icon:"🧠", desc:"Chat with an assistant that remembers across sessions.", favorite:false },
+  { port:3008, name:"Gen AI Account", icon:"👤", desc:"Manage your Gen AI account and access.", favorite:false },
+  { port:3009, name:"Visual & Interactive Lab", icon:"🎮", desc:"Generate charts, visuals and interactive outputs.", favorite:false },
+  { port:3010, name:"Model Playground", icon:"🎛️", desc:"Compare models and tune parameters hands-on.", favorite:false },
+  { port:3011, name:"Advanced RAG Lab", icon:"🔎", desc:"Build retrieval-augmented answers over your own data.", favorite:false },
+  { port:3012, name:"Multimodal AI Lab", icon:"👁️", desc:"Work with text, images and more in a single prompt.", favorite:false },
+  { port:3013, name:"Data Analysis", icon:"📊", desc:"Analyze datasets and generate insights with AI.", favorite:false },
+  { port:3014, name:"Image Generation Lab", icon:"🎨", desc:"Create images from text prompts.", favorite:false },
+  { port:3015, name:"Document Generation Lab", icon:"📄", desc:"Generate polished documents automatically.", favorite:false },
+  { port:3016, name:"Speech & Transcription Lab", icon:"🎙️", desc:"Convert speech to text and transcribe audio.", favorite:false },
+  { port:3017, name:"AI Coding Assistant", icon:"💻", desc:"Write, explain and debug code with AI help.", favorite:false },
+  { port:3018, name:"AI Security Lab", icon:"🛡️", desc:"Test prompts and guardrails for AI safety.", favorite:false },
+  { port:3019, name:"AI Usage & Cost Dashboard", icon:"💰", desc:"Track AI usage and spending at a glance.", favorite:false },
+  { port:3020, name:"Kubernetes Deployment Lab", icon:"☸️", desc:"Practice deploying applications on Kubernetes.", favorite:false },
+  { port:3021, name:"Robotics + GenAI Lab", icon:"🤖", desc:"Explore robotics projects powered by GenAI.", favorite:false },
+  { port:3022, name:"Certificate Generator", icon:"🎓", desc:"Generate and manage certificates easily.", favorite:true },
+  { port:3023, name:"Cash & Expense Book", icon:"🧾", desc:"Track income, expenses, and financial records.", favorite:true },
+  { port:3050, name:"Insta Poster", icon:"📸", desc:"Design Instagram posters quickly.", favorite:false },
+  { port:3051, name:"App 3051", icon:"⚙️", desc:"Additional tool running on port 3051.", favorite:false },
+  { port:3052, name:"Cloud Institution Page", icon:"☁️", desc:"Create and manage your institution's cloud page.", favorite:true },
+  { port:3053, name:"WhatsApp Bulk Sender", icon:"💬", desc:"Send messages to multiple contacts on WhatsApp.", favorite:true },
+  { port:3054, name:"MOU Generator", icon:"📝", desc:"Create professional Memorandums of Understanding (MOUs).", favorite:true },
+  { port:3055, name:"GenAI Labs (Instagram Publishing Dashboard)", icon:"📣", desc:"Plan, create, and publish Instagram content efficiently.", favorite:true }
 ];
-/* ===================== end of editable section ===================== */
+
+/* PROFESSIONAL OUTLINE SVG ICONS */
+const APP_ICON_PATHS = {
+3001:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8a2.5 2.5 0 0 1-2.5 2.5H9l-5 4v-6Z"/><path d="M8 8h8M8 12h5"/>',
+3002:'<path d="m13 2-8 12h6l-1 8 9-13h-6Z"/>',
+3003:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/>',
+3004:'<path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8 13h8M8 17h8"/>',
+3005:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+3006:'<path d="m12 3 1.4 5.6L19 10l-5.6 1.4L12 17l-1.4-5.6L5 10l5.6-1.4Z"/>',
+3007:'<path d="M9 4.5a3 3 0 0 0-5 2.2 3.2 3.2 0 0 0 .4 6.3A3.5 3.5 0 0 0 8 18.5h8a3.5 3.5 0 0 0 3.6-3.5 3.2 3.2 0 0 0 .4-6.3 3 3 0 0 0-5-2.2A3.5 3.5 0 0 0 9 4.5Z"/><path d="M12 6v12"/>',
+3008:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+3009:'<rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="10" width="8" height="11" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/>',
+3010:'<path d="M4 21V14M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3"/><path d="M2 14h4M10 8h4M18 12h4"/>',
+3011:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5M8 10.5h5M10.5 8v5"/>',
+3012:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+3013:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+3014:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/>',
+3015:'<path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8 13h8M8 17h8"/>',
+3016:'<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/>',
+3017:'<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
+3018:'<path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/>',
+3019:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 15v-3M12 15V8M17 15v-5"/>',
+3020:'<path d="m12 2 8 4.5v11L12 22l-8-4.5v-11Z"/><path d="m4 6.5 8 4.5 8-4.5M12 11v11"/>',
+3021:'<rect x="5" y="7" width="14" height="12" rx="3"/><path d="M9 7V4h6v3M9 12h.01M15 12h.01M9 16h6M12 2v2M2 12h3M19 12h3"/>',
+3022:'<path d="M3 7h18v13H3z"/><path d="M7 7V4h10v3M7 12h10M7 16h6"/>',
+3023:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h3M15 15h1"/>',
+3050:'<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/>',
+3051:'<circle cx="12" cy="12" r="3"/><path d="M19 15l2 1-2 3-2-1-2 1v2h-4v-2l-2-1-2 1-2-3 2-1v-2l-2-1 2-3 2 1 2-1V7h4v2l2 1 2-1 2 3-2 1Z"/>',
+3052:'<path d="M7.5 18.5h9.2a4.3 4.3 0 0 0 .4-8.6A5.8 5.8 0 0 0 6 9.2a4.7 4.7 0 0 0 1.5 9.3Z"/>',
+3053:'<path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.3-4A8 8 0 1 1 20 11.5Z"/><path d="M9 8.5h1l1 2-1 1c.6 1.2 1.5 2 2.7 2.6l1-.8 1.8.9"/>',
+3054:'<path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5M8 14l6-6 2 2-6 6-3 1Z"/>',
+3055:'<path d="M3 11v2h3l10 5V6L6 11H3Z"/><path d="M6 13l2 6h3l-2.5-5.2M19 9.5a4 4 0 0 1 0 5"/>'
+};
+
+const appIcon = port =>
+  `<svg viewBox="0 0 24 24" aria-hidden="true">${APP_ICON_PATHS[port] || '<circle cx="12" cy="12" r="8"/>'}</svg>`;
 
 const $ = id => document.getElementById(id);
 const url = a => `${BASE_URL}:${a.port}/`;
-const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const hue = a => ((APPS.indexOf(a) * 47) + 150) % 360;
+const esc = s => String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ARROW = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>`;
+
 let current = null, timer = null;
 
-$("brandName").textContent = SITE_NAME;
+$("brandName").innerHTML = esc(SITE_NAME).replace(" ","<br>");
 document.title = SITE_NAME;
 
-const card = a => `<button class="card" style="--h:${hue(a)}" data-port="${a.port}"><span class="go">↗</span><span class="em">${a.icon || "🔗"}</span><span class="nm">${esc(a.name)}</span></button>`;
+const card = a => `<button class="card" data-port="${a.port}">
+  <span class="em">${appIcon(a.port)}</span>
+  <span class="tx">
+    <span class="nm">${esc(a.name)}</span>
+    <span class="ds">${esc(a.desc || "")}</span>
+    <span class="open">Open Application ${ARROW}</span>
+  </span>
+</button>`;
 
 function showPage(kind){
-  current = null; clearTimeout(timer);
+  current = null;
+  clearTimeout(timer);
   document.body.classList.remove("inapp");
-  $("frame").style.display = "none"; $("hint").style.display = "none";
+  $("frame").style.display = "none";
+  $("hint").style.display = "none";
   $("fr").src = "about:blank";
   $("view").style.display = "block";
-  $("title").textContent = kind === "home" ? SITE_NAME : "All apps";
+  $("title").textContent = SITE_NAME;
   $("reload").style.display = $("newtab").style.display = "none";
-  const favs = APPS.filter(a => a.favorite);
+
+  const favs = APPS.filter(a=>a.favorite);
+
   $("view").innerHTML = kind === "home"
     ? `<div class="page">
-         <h1 class="hero" style="margin-top:0;margin-bottom:30px">GenAI<br>Labs</h1>
-         <button class="cta" id="goAll">Browse all apps <span>→</span></button>
-         <div class="sect"><h2>Most used</h2><span>Your go-to tools</span></div>
+         <h1 class="welcome">Welcome to ${esc(SITE_NAME)}</h1>
+         <p class="sub">Your all-in-one platform for AI-powered tools and institution utilities.</p>
+         <div class="sect"><h2>Frequently Used Applications</h2><button class="viewall" id="goAll">View All ${ARROW}</button></div>
          <div class="grid">${favs.map(card).join("")}</div>
        </div>`
-    : `<div class="page" style="padding-top:clamp(28px,5vw,56px)">
-         <h1 class="hero" style="font-size:clamp(44px,8vw,96px)">All apps</h1>
-         <p class="tag">${APPS.length} tools, one click away.</p>
-         <div class="grid mini">${APPS.map(card).join("")}</div>
+    : `<div class="page">
+         <h1 class="welcome">All Apps</h1>
+         <p class="sub">${APPS.length} tools, one click away.</p>
+         <div class="sect"><h2>Applications</h2><span class="count">${APPS.length} total</span></div>
+         <div class="grid">${APPS.map(card).join("")}</div>
        </div>`;
+
+  $("view").scrollTop = 0;
   mark(kind);
-  $("side").classList.remove("open");
+  closeMenu();
 }
 
 function openApp(port){
-  const a = APPS.find(x => x.port == port); if(!a) return;
-  window.open(url(a), "_blank", "noopener");
+  const a = APPS.find(x=>x.port == port);
+  if(!a) return;
+
+  current = a;
+  document.body.classList.add("inapp");
+  $("view").style.display = "none";
+  $("frame").style.display = "block";
+  $("title").textContent = a.name;
+  $("reload").style.display = $("newtab").style.display = "";
+  $("fr").src = url(a);
+  $("hintLink").href = url(a);
+  $("hint").style.display = "none";
+
+  clearTimeout(timer);
+  timer = setTimeout(()=>$("hint").style.display="block",7000);
+  mark(a.port);
+  closeMenu();
 }
 
 function mark(key){
-  document.querySelectorAll("#navHome,#navAll,.list button").forEach(b => b.classList.remove("on"));
-  if(key === "home") $("navHome").classList.add("on");
-  else if(key === "all") $("navAll").classList.add("on");
-  else { const b = document.querySelector(`.list button[data-port="${key}"]`); if(b) b.classList.add("on"); }
+  document.querySelectorAll("#navHome,#navAll,.list button").forEach(b=>b.classList.remove("on"));
+  if(key==="home") $("navHome").classList.add("on");
+  else if(key==="all") $("navAll").classList.add("on");
+  else {
+    const b = document.querySelector(`.list button[data-port="${key}"]`);
+    if(b) b.classList.add("on");
+  }
 }
 
-function renderList(filter = ""){
+/* SIDEBAR APPLICATION LIST */
+function renderList(filter=""){
   const f = filter.trim().toLowerCase();
-  const match = a => !f || a.name.toLowerCase().includes(f);
-  const favs = APPS.filter(a => a.favorite && match(a));
-  const rest = APPS.filter(a => !a.favorite && match(a));
-  const row = a => `<button data-port="${a.port}"><span class="ic">${a.icon || "🔗"}</span>${esc(a.name)}</button>`;
-  $("list").innerHTML =
-    (favs.length ? `<h4>Most used</h4>${favs.map(row).join("")}` : "") +
-    (rest.length ? `<h4>More apps</h4>${rest.map(row).join("")}` : "") +
-    (!favs.length && !rest.length ? `<h4>No apps match</h4>` : "");
+  const pool = f
+    ? APPS.filter(a=>a.name.toLowerCase().includes(f))
+    : APPS.filter(a=>!a.favorite);
+
+  const row = a =>
+    `<button data-port="${a.port}"><span class="ic">${appIcon(a.port)}</span>${esc(a.name)}</button>`;
+
+  $("list").innerHTML = pool.length
+    ? `<h4>${f ? "Results" : "More apps"}</h4>${pool.map(row).join("")}`
+    : `<h4>No apps match</h4>`;
+
   if(current) mark(current.port);
 }
 
-document.addEventListener("click", e => {
-  const t = e.target.closest("[data-port]"); if(t){ openApp(t.dataset.port); return; }
+function closeMenu(){
+  $("side").classList.remove("open");
+  $("scrim").classList.remove("show");
+}
+
+/* EVENT HANDLERS */
+document.addEventListener("click",e=>{
+  const t = e.target.closest("[data-port]");
+  if(t){openApp(t.dataset.port);return;}
   if(e.target.closest("#goAll")) showPage("all");
 });
-document.addEventListener("pointermove", e => {
-  const c = e.target.closest(".card"); if(!c) return;
-  const r = c.getBoundingClientRect();
-  c.style.setProperty("--mx", (e.clientX - r.left) + "px");
-  c.style.setProperty("--my", (e.clientY - r.top) + "px");
-});
-$("navHome").onclick = () => showPage("home");
-$("navAll").onclick  = () => showPage("all");
-$("q").oninput = e => renderList(e.target.value);
-$("menuBtn").onclick = () => $("side").classList.toggle("open");
-$("reload").onclick = () => { if(current) $("fr").src = url(current); };
-$("newtab").onclick = () => { if(current) window.open(url(current), "_blank", "noopener"); };
-$("fr").addEventListener("load", () => { if(current) clearTimeout(timer); });
+
+$("navHome").onclick = ()=>showPage("home");
+$("navAll").onclick = ()=>showPage("all");
+$("q").oninput = e=>renderList(e.target.value);
+
+$("menuBtn").onclick = ()=>{
+  $("side").classList.toggle("open");
+  $("scrim").classList.toggle("show");
+};
+
+$("scrim").onclick = closeMenu;
+$("reload").onclick = ()=>{if(current) $("fr").src=url(current);};
+$("newtab").onclick = ()=>{if(current) window.open(url(current),"_blank","noopener");};
+$("fr").addEventListener("load",()=>{if(current) clearTimeout(timer);});
 
 renderList();
 showPage("home");
